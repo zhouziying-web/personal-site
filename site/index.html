@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周浩 · 个人主页</title>
+<meta name="description" content="周浩的个人主页：机械工程在读，方向是智能装备与结构设计，这里放个人介绍、技能和项目。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // 在页面绘制前先把上次选择的主题放到 <html> 上，避免刷新时先闪一下浅色。
+  // 浏览器存储可能被禁用（隐私模式、被策略拦住），读写都要包在 try 里，失败就用浅色。
+  (function () {
+    var theme = null;
+    try {
+      theme = window.localStorage.getItem("zhouhao-theme");
+    } catch (error) {
+      theme = null;
+    }
+    if (theme !== "light" && theme !== "dark") {
+      theme = "light";
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">ZH</span>
+      <span class="brand-text">周浩<small>个人主页</small></span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">介绍</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+      <span class="theme-toggle-icon" aria-hidden="true"></span>
+      <span class="theme-toggle-text">深色</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">郑州大学 · 机械工程 · 2026 级</p>
+        <h1>周浩</h1>
+        <p class="lede">
+          我想把机械结构、程序控制和水下机器人放在一起做。现在正在学 SolidWorks、C 语言和前端基础，
+          目标是在 2027 年做出第一代模块化水下探测机器人的样机。
+        </p>
+
+        <ul class="facts">
+          <li><span>所在地</span>福建 · 厦门</li>
+          <li><span>方向</span>智能装备与结构设计</li>
+          <li><span>在学</span>SolidWorks · C · JavaScript</li>
+        </ul>
+
+        <p class="hero-actions">
+          <a class="btn btn-primary" href="#projects">看看项目</a>
+          <a class="btn btn-ghost" href="#contact">联系我</a>
+        </p>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="../assets/underwater-robot.svg"
+             alt="水下探测机器人俯视示意图：方形框架机身，四角各一个推进器，右侧前端是半球形探测头，顶部一根天线。"
+             width="520" height="360" loading="eager" decoding="async">
+        <figcaption>水下探测机器人外形草图 · 概念示意，非最终结构</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <h2 class="section-title"><span class="section-index" aria-hidden="true">01</span>个人介绍</h2>
+      <div class="prose">
+        <p>
+          我是郑州大学机械与动力工程学院机械工程专业 2026 级的学生。高中三年拿过校级三好学生，
+          也拿过化学奥林匹克竞赛市级二等奖，习惯把问题拆成小步骤一个一个啃。
+        </p>
+        <p>
+          现在同时在学的东西有点多：工程制图、理论力学、程序设计基础是课程，SolidWorks 和 C 语言是课外自己补的，
+          JavaScript 是这学期为了做这个页面开始的。课余喜欢打排球、弹吉他，也会剪视频。
+        </p>
+        <p>
+          近期最想做的事是做一台低成本、模块化的水下探测辅助机器人：机械结构和装配调试由我负责，
+          目标 2027 年拿出第一代样机，去报大创、iCAN 和中国机器人大赛。
+        </p>
+      </div>
+
+      <div class="now">
+        <h3 class="now-title">目前在做</h3>
+        <ul class="now-list">
+          <li>水下机器人第一代机身结构方案，正在画 SolidWorks 零件图和装配图。</li>
+          <li>给宿舍做一台空气质量监测仪，传感器加手机端，先把数据采稳。</li>
+          <li>补前端基础，把这个页面从静态版改成有筛选和主题切换的版本。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <h2 class="section-title"><span class="section-index" aria-hidden="true">02</span>技能</h2>
+      <p class="section-note">等级按自己的真实情况标，不写「精通」。</p>
+
+      <div class="skill-groups">
+        <section class="skill-group">
+          <h3>工程软件</h3>
+          <ul class="skill-list">
+            <li><span class="skill-name">SolidWorks</span><span class="skill-level is-learning">在学</span></li>
+            <li><span class="skill-name">AutoCAD</span><span class="skill-level is-learning">在学</span></li>
+            <li><span class="skill-name">Word / Excel / PPT</span><span class="skill-level is-ok">会用</span></li>
+            <li><span class="skill-name">ANSYS</span><span class="skill-level is-plan">计划中</span></li>
+          </ul>
+        </section>
+
+        <section class="skill-group">
+          <h3>编程</h3>
+          <ul class="skill-list">
+            <li><span class="skill-name">C 语言</span><span class="skill-level is-learning">在学</span></li>
+            <li><span class="skill-name">Python</span><span class="skill-level is-learning">在学</span></li>
+            <li><span class="skill-name">HTML / CSS</span><span class="skill-level is-ok">会用</span></li>
+            <li><span class="skill-name">JavaScript</span><span class="skill-level is-learning">在学</span></li>
+            <li><span class="skill-name">Arduino / STM32</span><span class="skill-level is-plan">计划中</span></li>
+          </ul>
+        </section>
+
+        <section class="skill-group">
+          <h3>其他</h3>
+          <ul class="skill-list">
+            <li><span class="skill-name">剪映剪辑</span><span class="skill-level is-ok">会用</span></li>
+            <li><span class="skill-name">账号运营</span><span class="skill-level is-ok">会用</span></li>
+            <li><span class="skill-name">排球 / 吉他</span><span class="skill-level is-ok">爱好</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <h2 class="section-title"><span class="section-index" aria-hidden="true">03</span>项目</h2>
+      <p class="section-note">
+        下面的项目卡片由 <code>js/data.js</code> 提供数据，<code>js/main.js</code> 负责显示，数据和显示分开写。
+      </p>
+
+
+
+      <ul class="project-grid" id="project-list"></ul>
+
+      <p class="demo-note">
+        说明：本页的项目进度、时间等信息为演示内容，用于展示版式与筛选交互，正式上线前会替换成真实记录。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <h2 class="section-title"><span class="section-index" aria-hidden="true">04</span>联系</h2>
+      <p class="prose-p">
+        想聊结构方案、机器人或者一起做项目，都可以直接找我。下面是演示用的联系方式，正式使用时替换成自己的。
+      </p>
+
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">邮箱</span>
+          <a href="mailto:hello@example.com">hello@example.com</a>
+        </li>
+        <li>
+          <span class="contact-label">GitHub</span>
+          <a href="https://github.com/example">github.com/example</a>
+        </li>
+        <li>
+          <span class="contact-label">位置</span>
+          <span>福建 · 厦门（演示）</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 周浩 · 用 HTML / CSS / JavaScript 手写，没有用框架。</p>
+    <p><a href="#top">回到顶部</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

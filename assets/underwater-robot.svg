@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="520" height="360" role="img" aria-label="水下探测机器人俯视示意图">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#9fb0ba" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="520" height="360" fill="url(#dots)"/>
+
+  <!-- 中心线 -->
+  <g stroke="#9fb0ba" stroke-width="1" stroke-dasharray="6 6" opacity="0.9">
+    <line x1="40" y1="180" x2="480" y2="180"/>
+    <line x1="260" y1="40" x2="260" y2="320"/>
+  </g>
+
+  <!-- 推进器 -->
+  <g fill="none" stroke="#7d919d" stroke-width="2.5">
+    <circle cx="128" cy="120" r="30"/>
+    <circle cx="128" cy="240" r="30"/>
+    <circle cx="392" cy="120" r="30"/>
+    <circle cx="392" cy="240" r="30"/>
+  </g>
+  <g fill="none" stroke="#17939b" stroke-width="2">
+    <circle cx="128" cy="120" r="14"/>
+    <circle cx="128" cy="240" r="14"/>
+    <circle cx="392" cy="120" r="14"/>
+    <circle cx="392" cy="240" r="14"/>
+  </g>
+
+  <!-- 机架 -->
+  <g fill="none" stroke="#7d919d" stroke-width="2.5">
+    <rect x="158" y="98" width="204" height="164" rx="18"/>
+    <line x1="158" y1="152" x2="362" y2="152"/>
+    <line x1="158" y1="208" x2="362" y2="208"/>
+  </g>
+
+  <!-- 主体舱 -->
+  <rect x="196" y="126" width="128" height="108" rx="12" fill="#17939b" opacity="0.14" stroke="#17939b" stroke-width="2.5"/>
+
+  <!-- 探测头 -->
+  <g fill="none" stroke="#17939b" stroke-width="2.5">
+    <circle cx="352" cy="180" r="20"/>
+    <circle cx="352" cy="180" r="7"/>
+  </g>
+
+  <!-- 天线 -->
+  <g stroke="#7d919d" stroke-width="2.5" fill="none">
+    <line x1="260" y1="126" x2="260" y2="76"/>
+    <circle cx="260" cy="66" r="6"/>
+  </g>
+
+  <!-- 尺寸线 -->
+  <g stroke="#9fb0ba" stroke-width="1.5" fill="none">
+    <line x1="158" y1="300" x2="362" y2="300"/>
+    <line x1="158" y1="292" x2="158" y2="308"/>
+    <line x1="362" y1="292" x2="362" y2="308"/>
+    <path d="M158 300 l10 -4 v8 z" fill="#9fb0ba" stroke="none"/>
+    <path d="M362 300 l-10 -4 v8 z" fill="#9fb0ba" stroke="none"/>
+  </g>
+
+  <!-- 标注文字 -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#7d919d" letter-spacing="0.08em">
+    <text x="158" y="92">FRAME</text>
+    <text x="306" y="92">DOME</text>
+    <text x="128" y="86" text-anchor="middle">M1</text>
+    <text x="128" y="292" text-anchor="middle">M2</text>
+    <text x="392" y="86" text-anchor="middle">M3</text>
+    <text x="392" y="292" text-anchor="middle">M4</text>
+    <text x="260" y="326" text-anchor="middle">TOP VIEW · 1:5</text>
+  </g>
+</svg>
