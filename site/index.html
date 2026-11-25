@@ -154,10 +154,17 @@
     <div class="wrap">
       <h2 class="section-title"><span class="section-index" aria-hidden="true">03</span>项目</h2>
       <p class="section-note">
-        下面的项目卡片由 <code>js/data.js</code> 提供数据，<code>js/main.js</code> 负责显示，数据和显示分开写。
+        下面的项目卡片由 <code>js/data.js</code> 提供数据，<code>js/main.js</code> 负责显示和筛选，数据和显示分开写。
       </p>
 
+      <div class="filters" role="group" aria-label="按分类筛选项目">
+        <button class="filter-btn" type="button" data-category="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" type="button" data-category="mechanical" aria-pressed="false">机械结构</button>
+        <button class="filter-btn" type="button" data-category="code" aria-pressed="false">程序与算法</button>
+        <button class="filter-btn" type="button" data-category="media" aria-pressed="false">内容创作</button>
+      </div>
 
+      <p class="filter-status" id="filter-status" role="status" aria-live="polite">正在显示全部 5 个项目</p>
 
       <ul class="project-grid" id="project-list"></ul>
 
