@@ -1,0 +1,35 @@
+# 依赖目录：用 npm 时装出来，不需要进版本库
+node_modules/
+package-lock.json.tmp
+
+# 构建输出、编译产物
+dist/
+build/
+out/
+*.exe
+*.o
+*.obj
+
+# Python 运行时产生的缓存
+__pycache__/
+*.pyc
+
+# 临时文件与系统文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地敏感配置：可以提交 .env.example 模板，真实的值不提交
+.env
+.env.*
+!.env.example
+
+# 编辑器 / IDE 的个人配置
+.vscode/
+.idea/
+
+# 本地测试时生成的临时页面
+*.local.html
+_harness.html
