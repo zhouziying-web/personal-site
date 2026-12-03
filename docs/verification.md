@@ -63,5 +63,6 @@ python -m http.server 8123
 ## 7. 已知限制
 
 - 站点是纯静态页面，没有后端，「联系我」只提供邮箱和主页链接，不收集表单数据；
-- 演示用的邮箱与 GitHub 账号是占位值，正式使用前需替换成自己的；
-- 未做在线部署，按第 2 节在本地起 HTTP 服务访问即可。
+- 联系方式是本人在用的邮箱（15960805921@163.com）与 GitHub 账号（zhouziying-web），仓库为 Public；
+- 已部署到 GitHub Pages：<https://zhouziying-web.github.io/personal-site/>（根目录 `index.html` 自动跳到 `site/`），
+  本地验收仍按第 2 节起 HTTP 服务，两种方式内容一致。
