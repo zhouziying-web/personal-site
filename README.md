@@ -5,7 +5,7 @@
 
 - 仓库方向：前端软件方向（第二轮考核题 F3）
 - 站点入口：`site/index.html`
-- 演示地址：暂无（尚未部署到线上）
+- 在线预览：https://zhouziying-web.github.io/personal-site/ （GitHub Pages，根目录会自动跳到 site/）
 
 ## 项目目标
 
@@ -82,8 +82,8 @@ python -m http.server 8000
 
 ## 内容说明
 
-页面里的项目进度、时间等信息为演示内容，用于展示版式和交互；联系方式是演示用的占位地址
-（`hello@example.com`、`github.com/example`），不是真实账号。
+项目进度与时间按实际情况更新。联系方式是本人在用的邮箱（15960805921@163.com）和 GitHub 账号
+（zhouziying-web），仓库是 Public，可以直接按这两个地址找我。
 
 ## 关于 AI 辅助
 
