@@ -8,7 +8,7 @@
 | 操作系统 | Windows 11 |
 | 页面 | `practice/theme-bug/buggy.html`（有 bug 的版本）、`practice/theme-bug/fixed.html`（修复后） |
 | 打开方式 | `python -m http.server` 起本地服务，访问 `http://127.0.0.1:8123/practice/theme-bug/buggy.html` |
-| 记录方式 | 开发者工具 Console + 用 CDP 脚本抓 `Runtime.exceptionThrown`，结果存 `console-errors.json` |
+| 记录方式 | 开发者工具 Console 直接看报错；另用 CDP 脚本抓 `Runtime.exceptionThrown`，当时的原始输出没有随包保留，下面的报错文本是照 Console 实际显示抄下来的 |
 
 ## 2. 复现步骤
 
@@ -30,6 +30,14 @@
 Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')
     at http://127.0.0.1:8123/practice/theme-bug/buggy.html:26:12
 ```
+
+同一个异常也被 CDP 脚本抓到了 `Runtime.exceptionThrown` 事件里，原样是：
+
+```json
+{"exceptions":["TypeError: Cannot read properties of null (reading 'addEventListener')\n    at http://127.0.0.1:8123/practice/theme-bug/buggy.html:26:12"],"consoleErrors":[],"failedRequests":[]}
+```
+
+（上面这行是从当时脚本输出里抄下来的；那份 json 文件留在我本机的工作目录里，没有打进提交包。修复后的版本同一脚本抓到的是三个空数组。）
 
 ## 5. 根本原因
 
