@@ -1,6 +1,6 @@
 /* ==========================================================================
    页面交互
-   只做两件事：① 项目列表的渲染 ② 浅色 / 深色主题切换并记住选择。
+   只做两件事：① 项目列表的渲染与分类筛选 ② 浅色 / 深色主题切换并记住选择。
    数据来自 data.js（window.PROJECTS），这里不写项目内容。
    ========================================================================== */
 
@@ -73,58 +73,89 @@
   /* ---------- 项目列表 ---------- */
 
   var projectList = document.getElementById("project-list");
+  var filterStatus = document.getElementById("filter-status");
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
   var projects = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
 
-  if (projectList) {
-    projects.forEach(function (project) {
-      var item = document.createElement("li");
-      item.className = "project-card";
+  function createCard(project) {
+    var item = document.createElement("li");
+    item.className = "project-card";
 
-      var top = document.createElement("div");
-      top.className = "project-top";
+    var top = document.createElement("div");
+    top.className = "project-top";
 
-      var tag = document.createElement("span");
-      tag.className = "project-tag";
-      tag.textContent = CATEGORY_LABELS[project.category] || "未分类";
+    var tag = document.createElement("span");
+    tag.className = "project-tag";
+    tag.textContent = CATEGORY_LABELS[project.category] || "未分类";
 
-      var state = document.createElement("span");
-      state.className = "project-status";
-      state.textContent = project.status || "未标注";
+    var status = document.createElement("span");
+    status.className = "project-status";
+    status.textContent = project.status || "未标注";
 
-      top.appendChild(tag);
-      top.appendChild(state);
+    top.appendChild(tag);
+    top.appendChild(status);
 
-      var name = document.createElement("h3");
-      name.className = "project-name";
-      name.textContent = project.name;
+    var name = document.createElement("h3");
+    name.className = "project-name";
+    name.textContent = project.name;
 
-      var desc = document.createElement("p");
-      desc.className = "project-desc";
-      desc.textContent = project.summary;
+    var desc = document.createElement("p");
+    desc.className = "project-desc";
+    desc.textContent = project.summary;
 
-      var foot = document.createElement("div");
-      foot.className = "project-foot";
+    var foot = document.createElement("div");
+    foot.className = "project-foot";
 
-      if (project.link) {
-        var link = document.createElement("a");
-        link.className = "project-link";
-        link.href = project.link;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "查看项目 →";
-        foot.appendChild(link);
-      } else {
-        var empty = document.createElement("span");
-        empty.className = "project-link is-empty";
-        empty.textContent = "暂无链接";
-        foot.appendChild(empty);
-      }
+    if (project.link) {
+      var link = document.createElement("a");
+      link.className = "project-link";
+      link.href = project.link;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "查看项目 →";
+      foot.appendChild(link);
+    } else {
+      var empty = document.createElement("span");
+      empty.className = "project-link is-empty";
+      empty.textContent = "暂无链接";
+      foot.appendChild(empty);
+    }
 
-      item.appendChild(top);
-      item.appendChild(name);
-      item.appendChild(desc);
-      item.appendChild(foot);
-      projectList.appendChild(item);
+    item.appendChild(top);
+    item.appendChild(name);
+    item.appendChild(desc);
+    item.appendChild(foot);
+
+    return item;
+  }
+
+  function render(category) {
+    var shown = category === "all"
+      ? projects
+      : projects.filter(function (project) {
+          return project.category === category;
+        });
+
+    projectList.textContent = "";
+
+    shown.forEach(function (project) {
+      projectList.appendChild(createCard(project));
     });
+
+    var label = category === "all" ? "全部" : (CATEGORY_LABELS[category] || "该分类");
+    filterStatus.textContent = "正在显示" + label + " " + shown.length + " 个项目";
+  }
+
+  if (projectList && filterStatus) {
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        filterButtons.forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        render(button.getAttribute("data-category"));
+      });
+    });
+
+    render("all");
   }
 })();
